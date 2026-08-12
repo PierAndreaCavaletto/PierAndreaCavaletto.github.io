@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="wrap">
+
+  <h1 class="page-title">{{ .Title }}</h1>
+
+  {{ if and (ne .Section "") (ne .Type "page") }}
+  <p class="post-meta">
+    {{ if ne .Section "projects" }}{{ .Date.Format "2 January 2006" }}{{ end }}
+    {{- with .Params.period }}{{ . }}{{ end -}}
+    {{- with .Params.status }} &middot; {{ . }}{{ end -}}
+    {{- if and (ne .Section "projects") .ReadingTime }} &middot; {{ .ReadingTime }} min read{{ end -}}
+  </p>
+  {{ end }}
+
+  {{ with .Params.summary }}<p class="post-lede">{{ . }}</p>{{ end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+</article>
+{{ end }}

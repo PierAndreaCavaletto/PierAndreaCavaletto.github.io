@@ -1,0 +1,51 @@
+baseURL = "https://piercavaletto.com/"
+languageCode = "en-gb"
+title = "Pier Andrea Cavaletto"
+enableRobotsTXT = true
+enableEmoji = false
+
+# Serve pagine pulite: /notes/titolo/ invece di /notes/titolo.html
+uglyURLs = false
+
+[params]
+  author      = "Pier Andrea Cavaletto"
+  role        = "Quantitative Researcher"
+  tagline     = "Market microstructure, market making and execution quality"
+  description = "Independent quantitative research on market microstructure, liquidity provision and execution quality in digital order-book markets."
+  email       = "pier@piercavaletto.com"
+  github      = "https://github.com/PierAndreaCavaletto"
+  linkedin    = "https://www.linkedin.com/in/pier-andrea-cavaletto-1a6172198/"
+  x           = "https://x.com/Pierandreadev"
+  yearStart   = 2024
+
+  # Put your photo in static/img/ and update the filename below.
+  avatar      = "/img/profile.jpg"
+
+[menu]
+  [[menu.main]]
+    name   = "About"
+    url    = "/about/"
+    weight = 10
+  [[menu.main]]
+    name   = "Projects"
+    url    = "/projects/"
+    weight = 20
+  [[menu.main]]
+    name   = "Notes"
+    url    = "/notes/"
+    weight = 30
+
+[markup]
+  [markup.highlight]
+    style             = "bw"
+    noClasses         = false
+    lineNos           = false
+    tabWidth          = 2
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel   = 3
+
+[taxonomies]
+  tag = "tags"

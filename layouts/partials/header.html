@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap">
+    <div class="site-header__inner">
+      <a class="site-name" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+      <nav class="site-nav" aria-label="Main">
+        {{ range .Site.Menus.main }}
+          <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </div>
+</header>
