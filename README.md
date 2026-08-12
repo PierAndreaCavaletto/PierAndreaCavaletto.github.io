@@ -1,116 +1,77 @@
 # piercavaletto.com
 
-Sito personale. Hugo + tema su misura (nessuna dipendenza esterna, nessun font
-remoto, nessun tracker).
+Source for my personal site: notes and projects on market microstructure,
+market making and execution quality.
 
-## 1. Installa Hugo
+**Live at [pierandreacavaletto.github.io](https://pierandreacavaletto.github.io)**
 
-```
-winget install Hugo.Hugo.Extended
-```
+Built with [Hugo](https://gohugo.io) and a custom theme — no external
+dependencies, no remote fonts, no analytics, no third-party requests of any
+kind. The only JavaScript on the site is a ~20-line inline colour-scheme
+toggle.
 
-Chiudi e riapri il terminale, poi verifica:
-
-```
-hugo version
-```
-
-## 2. Lavorare in locale
-
-Dalla cartella del progetto:
+## Running locally
 
 ```
 hugo server -D
 ```
 
-Apri http://localhost:1313 — si aggiorna da solo a ogni salvataggio.
-Il flag `-D` mostra anche le bozze (`draft: true`).
+Then open <http://localhost:1313>. The `-D` flag includes drafts.
 
-## 3. Struttura
+Hugo Extended is required:
+
+```
+winget install Hugo.Hugo.Extended     # Windows
+brew install hugo                     # macOS
+```
+
+## Layout
 
 ```
 content/
-  _index.md                 testo della homepage
-  about.md                  pagina About
-  projects/                 progetti (ordinati con "weight")
-    market-making-execution.md
-    opentankshadow.md
-    brain-storm.md
-  notes/                    il blog
-    a-well-supported-no.md  BOZZA da completare
-layouts/                    template HTML
-assets/css/main.css         tutto lo stile, un file solo
-static/CNAME                dominio per GitHub Pages
-hugo.toml                   configurazione, link social, menu
+  _index.md                    homepage
+  about.md
+  projects/                    ordered by "weight" in front matter
+  notes/                       ordered by date
+layouts/                       templates
+assets/css/main.css            the entire stylesheet, one file
+static/                        images and static assets
+hugo.toml                      configuration, menu, social links
 ```
 
-## 4. Scrivere una nota nuova
+## Writing a note
 
 ```
-hugo new notes/titolo-della-nota.md
+hugo new notes/some-title.md
 ```
 
-Poi apri il file, scrivi in Markdown, togli `draft: true` quando e' pronto.
-
-Front matter minimo:
+Front matter:
 
 ```
 ---
-title: "Titolo"
-date: 2026-08-20
-summary: "Una riga che compare nell'elenco e nei metadati."
+title: "Some title"
+date: 2026-01-01
+summary: "One line, shown in listings and as the standfirst."
 tags: ["market making"]
 ---
 ```
 
-## 5. Da completare prima di pubblicare
+Set `draft: true` while it is unfinished. The `summary` is rendered above the
+body, so the text should not repeat it.
 
-- [ ] **La foto.** Metti la tua immagine in `static/img/` (quadrata, almeno
-      400x400, jpg o png) e aggiorna `avatar` in `hugo.toml`:
-      `avatar = "/img/profile.jpg"`. Adesso c'e' un segnaposto grigio.
-- [ ] `hugo.toml` — `x` e' un link vuoto: mettici il tuo profilo X
-      o cancella la riga per far sparire l'icona
-- [ ] `hugo.toml` — controlla `github`, `linkedin`, `email`
-- [ ] `content/projects/opentankshadow.md` — link al repository
-- [ ] `content/projects/brain-storm.md` — link al repository
-- [ ] `content/about.md` — email in fondo
+## Deployment
 
-## 6. Pubblicare
+Every push to `main` triggers `.github/workflows/deploy.yml`, which builds the
+site and publishes it to GitHub Pages. Nothing else is required.
 
-```
-git init
-git add .
-git commit -m "Initial site"
-git branch -M main
-git remote add origin https://github.com/<utente>/<repo>.git
-git push -u origin main
-```
+## Design notes
 
-Poi su GitHub: **Settings → Pages → Source: GitHub Actions**.
-Il workflow in `.github/workflows/deploy.yml` fa il resto a ogni push.
+- Sans display type for headings, serif for prose, monospace for data.
+- Light and dark schemes, following the system setting, with a manual toggle.
+- Reading measure of roughly 40rem — the width of a paper, not of a blog.
+- Wide content scrolls inside its own container; the page body never does.
 
-## 7. Collegare il dominio
+## Licence
 
-Su Cloudflare (DNS del dominio), aggiungi:
-
-```
-Tipo    Nome    Valore
-A       @       185.199.108.153
-A       @       185.199.109.153
-A       @       185.199.110.153
-A       @       185.199.111.153
-CNAME   www     <utente>.github.io
-```
-
-Metti il proxy Cloudflare su **DNS only** (nuvola grigia), altrimenti il
-certificato di GitHub Pages non si emette.
-
-Poi su GitHub: **Settings → Pages → Custom domain → piercavaletto.com**,
-e spunta **Enforce HTTPS** quando il certificato e' pronto (10-30 minuti).
-
-## Note di design
-
-- Serif per la prosa, sans per navigazione e metadati, mono per i dati.
-- Tema chiaro e scuro automatici, secondo le impostazioni del sistema.
-- Zero JavaScript, zero font esterni, zero richieste a terzi.
-- Larghezza di lettura ~40rem: la misura dei paper, non dei blog.
+Site content © Pier Andrea Cavaletto. The theme and templates may be reused
+freely.
