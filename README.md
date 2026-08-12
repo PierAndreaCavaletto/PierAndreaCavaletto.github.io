@@ -10,21 +10,6 @@ dependencies, no remote fonts, no analytics, no third-party requests of any
 kind. The only JavaScript on the site is a ~20-line inline colour-scheme
 toggle.
 
-## Running locally
-
-```
-hugo server -D
-```
-
-Then open <http://localhost:1313>. The `-D` flag includes drafts.
-
-Hugo Extended is required:
-
-```
-winget install Hugo.Hugo.Extended     # Windows
-brew install hugo                     # macOS
-```
-
 ## Layout
 
 ```
